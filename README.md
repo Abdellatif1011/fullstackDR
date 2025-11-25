@@ -1,70 +1,225 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# 📘 **Guide d'installation sur une autre machine**
 
-## Available Scripts
+````markdown
+# 🚀 Guide d’installation – Projet Fullstack Django + React
 
-In the project directory, you can run:
+Ce document explique **comment lancer ce projet sur n’importe quelle machine** : Windows, Linux ou macOS.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+# 📦 1. Prérequis
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Assurez-vous que la machine possède :
 
-### `npm test`
+### 🔹 Backend (Django)
+- Python 3.9 ou plus
+- pip installé
+- virtualenv (optionnel mais recommandé)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 🔹 Frontend (React)
+- Node.js (version LTS recommandée : 18+)
+- npm ou yarn
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+# 📥 2. Récupérer le projet
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Cloner le repo GitHub :
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+git clone <URL_DU_REPO>
+cd <nom_du_projet>
+````
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+# 🐍 3. Installation du backend (Django)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Aller dans le dossier backend :
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+cd backend
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Créer un environnement virtuel :
 
-## Learn More
+Windows :
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+python -m venv env
+env\Scripts\activate
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Linux / macOS :
 
-### Code Splitting
+```bash
+python3 -m venv env
+source env/bin/activate
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Installer les dépendances :
 
-### Analyzing the Bundle Size
+```bash
+pip install -r requirements.txt
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Si le fichier `requirements.txt` n’existe pas :
 
-### Making a Progressive Web App
+```bash
+pip install django djangorestframework django-cors-headers
+pip freeze > requirements.txt
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Appliquer les migrations :
 
-### Advanced Configuration
+```bash
+python manage.py migrate
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Créer un super utilisateur (facultatif) :
 
-### Deployment
+```bash
+python manage.py createsuperuser
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Lancer le serveur Django :
 
-### `npm run build` fails to minify
+```bash
+python manage.py runserver
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Backend disponible sur :
+
+👉 [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+
+---
+
+# ⚛️ 4. Installation du frontend (React)
+
+Depuis la racine du projet :
+
+```bash
+cd ../frontend
+```
+
+Installer les dépendances :
+
+```bash
+npm install
+```
+
+Démarrer le serveur React :
+
+```bash
+npm start
+```
+
+Frontend disponible sur :
+
+👉 [http://localhost:3000/](http://localhost:3000/)
+
+---
+
+# 🔗 5. Connexion entre React et Django
+
+Par défaut, le frontend appelle l’API Django sur :
+
+```
+http://127.0.0.1:8000/api/
+```
+
+Si cela doit changer, modifier dans React :
+
+`frontend/src/App.js` :
+
+```javascript
+fetch("http://127.0.0.1:8000/api/")
+```
+
+---
+
+# 🚀 6. Lancer le projet complet
+
+### 💻 Étape 1 — Lancer Django
+
+```bash
+cd backend
+env\Scripts\activate   # ou source env/bin/activate
+python manage.py runserver
+```
+
+### 💻 Étape 2 — Lancer React
+
+```bash
+cd frontend
+npm start
+```
+
+---
+
+# 📦 7. Build pour production (optionnel)
+
+### Build React
+
+```bash
+cd frontend
+npm run build
+```
+
+### (Option) Servir le frontend via Django
+
+Installer :
+
+```bash
+pip install whitenoise
+```
+
+---
+
+# 🧪 8. Tests rapides
+
+### Backend :
+
+```bash
+python manage.py test
+```
+
+### Frontend :
+
+```bash
+npm test
+```
+
+---
+
+# 📁 Structure du projet
+
+```
+project/
+│
+├── backend/
+│   ├── manage.py
+│   ├── backend/
+│   └── apps/
+│
+└── frontend/
+    ├── package.json
+    └── src/
+```
+
+---
+
+# ❗ Notes importantes
+
+* NE PAS uploader le fichier `.env` (clés secrètes)
+* Installer Node.js avant React
+* Installer Python + pip avant Django
+* Toujours activer l'environnement virtuel avant de lancer Django
+* Si une erreur apparaît, supprimer puis réinstaller :
+
+  * le dossier `env`
+  * `node_modules/`
+
+
+
